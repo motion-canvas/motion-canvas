@@ -14,6 +14,12 @@ export function editorPlugin({editor, projects}: EditorPluginConfig): Plugin {
   const htmlParts = editorFile
     .toString()
     .replace('{{style}}', `/@fs/${path.resolve(editorPath, 'style.css')}`)
+    // Load Vite's client up front so the page still reloads when the
+    // dependency optimizer re-runs on first start and aborts the module graph.
+    .replace(
+      '</head>',
+      '<script type="module" src="/@vite/client"></script></head>',
+    )
     .split('{{source}}');
   const createHtml = (src: string) => htmlParts[0] + src + htmlParts[1];
   const resolvedEditorId = '\0virtual:editor';

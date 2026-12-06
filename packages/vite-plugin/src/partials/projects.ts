@@ -78,7 +78,10 @@ import {MetaFile} from '@motion-canvas/core';
     config(config) {
       return {
         build: {
-          target: buildForEditor ? 'esnext' : 'modules',
+          // Spelled out because Vite 7 dropped the 'modules' alias for this list.
+          target: buildForEditor
+            ? 'esnext'
+            : ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
           assetsDir: './',
           rollupOptions: {
             preserveEntrySignatures: 'strict',

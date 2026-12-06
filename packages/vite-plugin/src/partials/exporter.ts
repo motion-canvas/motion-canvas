@@ -51,7 +51,7 @@ export function exporterPlugin({outputPath}: ExporterPluginConfig): Plugin {
 }
 
 function writeBase64(filePath: string, base64: string) {
-  return new Promise((resolve, reject) => {
+  return new Promise<void>((resolve, reject) => {
     fs.createWriteStream(filePath)
       .on('finish', resolve)
       .on('error', reject)
