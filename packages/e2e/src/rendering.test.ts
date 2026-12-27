@@ -9,11 +9,13 @@ describe('Rendering', () => {
   let app: App;
 
   beforeAll(async () => {
+    await fs.promises.rm('./output', {recursive: true, force: true});
     app = await start();
   });
 
   afterAll(async () => {
     await app.stop();
+    await fs.promises.rm('./output', {recursive: true, force: true});
   });
 
   test('Animation renders correctly', async () => {
@@ -21,6 +23,7 @@ describe('Rendering', () => {
     await app.page.waitForSelector('#render:not([data-rendering="true"])');
 
     const images = await readOutputFiles();
+    expect(images.length).toBeGreaterThan(0);
     for (const {name, content} of images) {
       expect(content).toMatchImageSnapshot({
         customSnapshotIdentifier: name,
