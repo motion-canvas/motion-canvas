@@ -32,7 +32,7 @@ export class ExporterMetaField extends MetaField<{
 
   public constructor(
     name: string,
-    project: Project,
+    private readonly project: Project,
     private current = 0,
   ) {
     const exporters = project.plugins.flatMap(
@@ -79,7 +79,7 @@ export class ExporterMetaField extends MetaField<{
   }
 
   public clone(): this {
-    return new (<any>this.constructor)(this.name, this.exporters, this.current);
+    return new (<any>this.constructor)(this.name, this.project, this.current);
   }
 
   private handleChange = () => {

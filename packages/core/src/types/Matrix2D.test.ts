@@ -97,6 +97,13 @@ describe('Matrix2D', () => {
       expect(matrix.equals(new Matrix2D(0, 1, -1, 0, 0, 0))).toBe(true);
     });
 
+    test('clones values when constructed from another Matrix2D', () => {
+      const original = new Matrix2D(1, 2, 3, 4, 5, 6);
+      const copy = new Matrix2D(original);
+      copy.values[0] = 99;
+      expect(original.values[0]).toBe(1);
+    });
+
     test.each([
       ['non-uniform', [-100, 200], [1, 0, 0, 1, -100, 200]],
       ['uniform', 400, [1, 0, 0, 1, 400, 400]],

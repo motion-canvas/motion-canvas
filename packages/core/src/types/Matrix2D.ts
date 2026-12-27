@@ -262,7 +262,7 @@ export class Matrix2D implements Type, WebGLConvertible {
     }
 
     if (a instanceof Matrix2D) {
-      this.values = a.values;
+      this.values = new Float32Array(a.values);
       return;
     }
 
