@@ -121,7 +121,7 @@ export default function myVitePlugin(): Plugin {
     [PLUGIN_OPTIONS]: {
       entryPoint: './plugin.ts',
       // highlight-start
-      runtimeConfig: () => ({
+      runtimeConfig: async () => ({
         foo: 'bar',
       }),
       // highlight-end

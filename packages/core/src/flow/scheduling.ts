@@ -12,7 +12,7 @@ decorate(waitUntil, threadable());
  *
  * @example
  * ```ts
- * yield waitUntil('event');
+ * yield* waitUntil('event');
  * ```
  *
  * @param event - The name of the time event.
@@ -36,9 +36,9 @@ decorate(waitFor, threadable());
  * @example
  * ```ts
  * // current time: 0s
- * yield waitFor(2);
+ * yield* waitFor(2);
  * // current time: 2s
- * yield waitFor(3);
+ * yield* waitFor(3);
  * // current time: 5s
  * ```
  *

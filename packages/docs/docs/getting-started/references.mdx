@@ -229,7 +229,7 @@ const label = {rect: null as Rect, text: null as Txt};
 view.add(<Label refs={label}>HELLO</Label>);
 
 // we can now animate both the Rect and the Text of our label:
-yield * label.rect.opacity(2, 0.3);
+yield * label.rect.opacity(0.5, 0.3);
 yield * label.text.fontSize(24, 0.3);
 ```
 

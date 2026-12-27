@@ -26,8 +26,8 @@ export default defineConfig({
 - Default: `./src/project.ts`
 
 The import path of the project file, relative to the configuration file. Globs
-are also supported. A project file must contain a default export with an
-instance of the `Project` class.
+are also supported. A project file must contain a default export with a
+`ProjectSettings` object (typically created using `makeProject()`).
 
 When set to an array, the Editor will display a project selection screen, making
 it possible to change the project without restarting Vite.
@@ -91,19 +91,19 @@ one. The path will be resolved using Node.js module resolution rules. It should
 lead to a directory containing the following files:
 
 - `editor.html` - The HTML template for the editor.
-- `styles.css` - The editor styles.
+- `style.css` - The editor styles.
 - `main.js` - A module exporting necessary factory functions.
 
 `main.js` should export the following functions:
 
-- `editor` - Receives the project factory as its first argument and creates the
-  user interface.
+- `editor` - Receives the `Project` instance as its first argument and creates
+  the user interface.
 - `index` - Receives a list of all projects as its first argument and creates
   the initial page for selecting a project.
 
 ### `proxy`
 
-- Type: `boolean | MotionCanvasCorsProxyOptions`
+- Type: `boolean | CorsProxyPluginConfig`
 - Default: `false`
 
 The configuration of the proxy used for remote sources.

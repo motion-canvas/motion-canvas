@@ -237,7 +237,7 @@ values, you can use the `reset` method.
 
 ```tsx
 // Resets the camera's position to [0, 0], zoom to 1, and rotation to 0.
-camera().reset(1);
+yield * camera().reset(1);
 ```
 
 ### Moving along a path

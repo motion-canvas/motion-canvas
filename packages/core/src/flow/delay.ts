@@ -13,8 +13,8 @@ decorate(delay, threadable());
  *
  * Note that the same animation can be written as:
  * ```ts
- * yield* waitFor(1),
- * yield* rect.fill('#ff0000', 2),
+ * yield* waitFor(1);
+ * yield* rect.fill('#ff0000', 2);
  * ```
  *
  * The reason `delay` exists is to make it easier to pass it to other flow
@@ -22,7 +22,7 @@ decorate(delay, threadable());
  * ```ts
  * yield* all(
  *   rect.opacity(1, 3),
- *   delay(1, rect.fill('#ff0000', 2));
+ *   delay(1, rect.fill('#ff0000', 2)),
  * );
  * ```
  *

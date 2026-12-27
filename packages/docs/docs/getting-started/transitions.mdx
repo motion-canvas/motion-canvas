@@ -46,7 +46,7 @@ Motion Canvas comes with a set of common transitions in the form of easy-to-use
 generators. To use them, `yield*` the transition generator at the beginning of
 the new scene:
 
-````texttsx title="src/scenes/secondScene.tsx"
+```tsx title="src/scenes/secondScene.tsx"
 export default makeScene2D(function* (view) {
   // set up the scene:
   view.add(/* your nodes here */);
@@ -57,7 +57,7 @@ export default makeScene2D(function* (view) {
   // proceed with the animation
   yield* waitFor(3);
 });
-```text
+```
 
 <AnimationPlayer small name={'transitions'} link={'transitions-second'} />
 
@@ -105,7 +105,7 @@ transition.
 
 The transition template looks as follows:
 
-```textts
+```ts
 // set up the transition
 const endTransition = useTransition(
   currentContext => {
@@ -120,11 +120,11 @@ const endTransition = useTransition(
 
 // finish the transition
 endTransition();
-```text
+```
 
 Here's how you could implement a simple slide transition:
 
-```textts
+```ts
 export function* slideTransition(
   direction: Direction = Direction.Top,
   duration = 0.6,
@@ -151,7 +151,7 @@ export function* slideTransition(
   // finish the transition
   endTransition();
 }
-```text
+```
 
 ## Animate when transitioning
 
@@ -161,7 +161,7 @@ for the duration of the transition. You can use the
 [`finishScene`](/api/core/utils#finishScene) function to trigger the transition
 early, allowing the animation to continue while transitioning:
 
-```texttsx
+```tsx
 export default makeScene2D(function* (view) {
   yield* animationOne();
   // trigger the transition early:
@@ -169,5 +169,4 @@ export default makeScene2D(function* (view) {
   // continue animating:
   yield* animationTwo();
 });
-```text
-````
+```

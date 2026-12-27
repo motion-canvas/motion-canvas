@@ -108,7 +108,6 @@ createDeferredEffect(() => {
   console.log('deferred effect invoked');
   deferredValue = a() + b();
 });
-// deferred effect invoked
 
 a(2);
 // effect invoked
@@ -116,7 +115,7 @@ b(3);
 // effect invoked
 
 console.log(value); // 5 - effect's value is updated immediately.
-console.log(deferredValue); // 3 - deferred effect's value is not yet ready.
+console.log(deferredValue); // 0 - deferred effect has not run yet.
 
 yield; // deferred effect invoked
 console.log(deferredValue); // 5

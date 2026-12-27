@@ -314,7 +314,7 @@ export class Node implements Promisable<Node> {
    * local space.
    *
    * If the new value is a function, the scale of this node will be continuously
-   * updated to always match the position returned by the function.
+   * updated to always match the scale returned by the function.
    *
    * Unlike {@link scale}, this signal is not compound - it doesn't contain
    * separate signals for the `x` and `y` components.
@@ -555,7 +555,7 @@ export class Node implements Promisable<Node> {
    * Calculate the absolute position of a point located 200 pixels to the right
    * of the node:
    * ```ts
-   * const local = new Vector2(0, 200);
+   * const local = new Vector2(200, 0);
    * const world = local.transformAsPoint(node.localToWorld());
    * ```
    */
@@ -887,7 +887,7 @@ export class Node implements Promisable<Node> {
    * rendered below it. By default, if the node is already positioned lower than
    * the sibling node, it will not get moved.
    *
-   * @param node - The sibling node below which to move.
+   * @param node - The sibling node above which to move.
    * @param directlyBelow - Whether the node should be positioned directly below
    *                        the sibling. When true, will move the node even if
    *                        it is already positioned below the sibling.
@@ -930,7 +930,7 @@ export class Node implements Promisable<Node> {
    * rendered on top of it. By default, if the node is already positioned
    * higher than the sibling node, it will not get moved.
    *
-   * @param node - The sibling node below which to move.
+   * @param node - The sibling node above which to move.
    * @param directlyAbove - Whether the node should be positioned directly above the
    *                        sibling. When true, will move the node even if it is
    *                        already positioned above the sibling.
