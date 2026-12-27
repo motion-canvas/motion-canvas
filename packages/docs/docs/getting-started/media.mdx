@@ -39,7 +39,7 @@ export default makeProject({
 
 If we open the editor now, we should see that your audio track has been added.
 
-![](@site/static/img/media/editor-audio-track.png)
+![Audio track shown in the Motion Canvas timeline editor](@site/static/img/media/editor-audio-track.png)
 
 However, it's not always ideal to start with the audio at the beginning.
 Sometimes it's better to start with a bit of delay. After configuring the audio,
@@ -50,12 +50,13 @@ you can edit the offset in the Video Settings <VideoSettings
 /> tab. You can also hold <kbd>SHIFT</kbd> and drag the audio track left and
 right directly on the timeline.
 
-![](@site/static/img/media/editor-audio-track-delayed.png)
+![Delayed audio track offset in the Motion Canvas timeline editor](@site/static/img/media/editor-audio-track-delayed.png)
 
 ### Supported Formats
 
-A list of supported file formats can be found
-[here](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Audio_codecs#common_codecs)
+See the
+[MDN audio codecs guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Audio_codecs#common_codecs)
+for a list of supported file formats.
 
 ## Images
 
@@ -108,12 +109,13 @@ export default makeScene2D(function* (view) {
 
 ### Supported Formats
 
-A list of supported file formats can be found
-[here](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types)
+See the
+[MDN image types guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types)
+for a list of supported file formats.
 
 ## Video
 
-Videos in Motion Canvas work similar to images. First, we need to import our
+Videos in Motion Canvas work similarly to images. First, we need to import the
 video we want to display:
 
 ```ts
@@ -138,7 +140,7 @@ export default makeScene2D(function* (view) {
 });
 ```
 
-However this will only display the video and will not play it. In order to play
+However, this will only display the video and will not play it. In order to play
 the video we need to create a [`Reference`](/docs/references) to the element.
 
 ```tsx
@@ -168,5 +170,6 @@ export default makeScene2D(function* (view) {
 
 ### Supported Formats
 
-A list of supported file formats can be found
-[here](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers)
+See the
+[MDN media containers guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers)
+for a list of supported file formats.

@@ -22,6 +22,12 @@
   top: calc(var(--ifm-pre-padding) / 2);
 }
 
+@media (hover: none) {
+  .layoutControl {
+    opacity: 1;
+  }
+}
+
 .layoutControl .icon {
   transition: color var(--ifm-transition-fast);
   color: var(--ifm-color-emphasis-300);
@@ -87,7 +93,8 @@
   transition: background var(--ifm-transition-fast);
 }
 
-.icon:hover {
+.icon:hover,
+.icon:focus-visible {
   background-color: var(--ifm-color-emphasis-200);
   color: var(--ifm-font-color-base);
 }
@@ -104,9 +111,6 @@
   border-top: 1px solid var(--ifm-color-danger-dark);
   border-bottom: 1px solid var(--ifm-color-danger-dark);
   white-space: pre-wrap;
-}
-
-.editor {
 }
 
 .root .editor .source {

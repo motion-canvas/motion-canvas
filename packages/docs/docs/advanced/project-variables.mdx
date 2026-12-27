@@ -11,7 +11,7 @@ Project variables make use of signals - allowing variables to be updated during
 animations.
 
 Adding variables via the player component can be done by passing a stringified
-json object to the variables attribute:
+JSON object to the `variables` attribute:
 
 ```html
 <motion-canvas-player
@@ -20,7 +20,7 @@ json object to the variables attribute:
 ></motion-canvas-player>
 ```
 
-They can also be added using makeProject():
+They can also be added using `makeProject()`:
 
 ```ts
 export default makeProject({
@@ -33,5 +33,8 @@ Accessing the variables inside of a scene is through
 [`useScene()`](/api/core/utils#useScene):
 
 ```ts
+import {useScene} from '@motion-canvas/core';
+
+// inside a scene generator:
 const circleFill = useScene().variables.get('circleFill', 'blue');
 ```

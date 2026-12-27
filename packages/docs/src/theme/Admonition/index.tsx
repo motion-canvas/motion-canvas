@@ -23,19 +23,16 @@ export default function AdmonitionWrapper({title, type, ...props}) {
     }
   }, [type]);
 
-  if (type === 'experimental') {
-    title ??= 'Experimental';
-    type = 'caution';
-  }
+  const resolvedTitle =
+    type === 'experimental' ? (title ?? 'Experimental') : title;
+  const resolvedType = type === 'experimental' ? 'caution' : type;
 
   return (
-    <>
-      <Admonition
-        icon={<Icon className={styles.icon} />}
-        title={title}
-        type={type}
-        {...props}
-      />
-    </>
+    <Admonition
+      icon={<Icon className={styles.icon} />}
+      title={resolvedTitle}
+      type={resolvedType}
+      {...props}
+    />
   );
 }

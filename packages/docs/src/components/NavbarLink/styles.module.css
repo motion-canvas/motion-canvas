@@ -4,11 +4,6 @@
   transition: opacity var(--ifm-transition-fast);
 }
 
-.loading ~ .root {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .icon {
   width: 2rem;
   height: 2rem;
@@ -22,7 +17,8 @@
   margin-right: var(--ifm-button-padding-vertical);
 }
 
-.icon:hover {
+.icon:hover,
+.icon:focus-visible {
   background-color: var(--ifm-color-emphasis-200);
   color: var(--ifm-font-color-base);
 }

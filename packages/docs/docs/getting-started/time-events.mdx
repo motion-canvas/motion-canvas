@@ -37,7 +37,11 @@ yield * animationTwo();
 This will cause the event to appear in the editor. From there, you can drag it
 to adjust its timing:
 
-<UI className="image-inline" />
+<UI
+  className="image-inline"
+  role="img"
+  aria-label="Time event pill on the Motion Canvas timeline"
+/>
 
 The dark trail behind the event illustrates its duration. It starts at the
 moment `waitUntil` was called - this is when the animation will pause. It will

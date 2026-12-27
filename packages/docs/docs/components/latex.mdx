@@ -3,7 +3,7 @@ sidebar_position: 2
 slug: /latex
 ---
 
-# Latex
+# LaTeX
 
 ```tsx editor mode=preview
 import {Latex, makeScene2D} from '@motion-canvas/2d';
@@ -28,9 +28,9 @@ export default makeScene2D(function* (view) {
 The [`Latex`](/api/2d/components/Latex) component is used to show mathematical
 formulas and animate them.
 
-## Defining LaTex
+## Defining LaTeX
 
-You can specify the LaTex formula to show using the `tex` property. Similarly to
+You can specify the LaTeX formula to show using the `tex` property. Similarly to
 the [`Txt`](/api/2d/components/Txt) node, you can control the color and size of
 the text using the `fill` and `fontSize` properties respectively.
 
@@ -55,9 +55,9 @@ export default makeScene2D(function* (view) {
 });
 ```
 
-## Animating LaTex
+## Animating LaTeX
 
-We can animate LaTex by tweening the `tex` property. To enable deletion,
+We can animate LaTeX by tweening the `tex` property. To enable deletion,
 insertion and transformation animation you must split the formula into several
 parts. You can do this by providing an array of strings:
 
@@ -100,7 +100,7 @@ export default makeScene2D(function* (view) {
 ```
 
 If a given tex part occurs multiple times in the source and target formula, but
-the number of occurrences does not match, the part will duplicated or merged.
+the number of occurrences does not match, the part will be duplicated or merged.
 You can see this in action in the example above. The formula starts with only
 one plus sign (`+`), but ends with two.
 
@@ -109,7 +109,7 @@ one plus sign (`+`), but ends with two.
 ### Escaping slashes
 
 The backslash character (`\`) is used as an escape character in JavaScript. In
-order to use it as part of a LaTex formula, you need to escape it by doubling
+order to use it as part of a LaTeX formula, you need to escape it by doubling
 it:
 
 ```tsx
@@ -120,9 +120,9 @@ Note that this does not apply inside JSX string attributes:
 
 ```tsx
 // No escape needed:
-<Latex tex="{{\frac{1}{2}}" />
+<Latex tex="{{\frac{1}{2}}}" />
 // Escape necessary:
-<Latex tex={'{{\frac{1}{2}}'} />
+<Latex tex={'{{\\frac{1}{2}}}'} />
 ```
 
 ### Missing spaces

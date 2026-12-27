@@ -102,7 +102,7 @@ export class Switch extends Node {
       // If you wanted to ensure that layout was always
       // true for this component, you could add it here
       // as such:
-      // layout: true
+      // layout: true,
       ...props,
     });
     // ...
@@ -113,7 +113,7 @@ export class Switch extends Node {
 The `props` parameter can also be useful outside the `super()` call to access
 your data elsewhere. For example, if you were building a component to display an
 array, you could use props to set the color of every
-[Rect](/api/2d/components/Rect) in the array.
+[`Rect`](/api/2d/components/Rect) in the array.
 
 Now we can add elements to the view by using `this.add()`, much like you would
 add to a scene's view:

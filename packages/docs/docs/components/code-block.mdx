@@ -16,7 +16,7 @@ import AnimationPlayer from '@site/src/components/AnimationPlayer';
 
 <AnimationPlayer banner name="code-block" />
 
-The `CodeBlock` component is used to present syntax highlighted code. It can
+The `CodeBlock` component is used to present syntax-highlighted code. It can
 automatically highlight many common languages. That code can then be modified in
 place to present changes to the viewer. Modified code will animate from the
 prior code to the new code by removing old code, translating the remaining code,
@@ -50,7 +50,7 @@ yield view.add(<CodeBlock />);
 
 ### Indentation
 
-For convenience, the indentation of code will be automatically adjust whenever
+For convenience, the indentation of code will be automatically adjusted whenever
 the code starts with a new line.
 
 ```tsx
@@ -116,12 +116,12 @@ yield view.add(
   <CodeBlock ref={codeBlockRef} code={`...`} selection={range(0, 2, 0, 4)} />,
 );
 // or
-yield codeBlockRef.selection(range(0, 2, 0, 4));
+yield codeBlockRef().selection(range(0, 2, 0, 4));
 ```
 
 `range` expects 4 parameters: the starting line, starting character offset,
 ending line and ending character offset. Do note however that all values are
-**zero-indexed**. So if you want to select a 5 character long word on the first
+**zero-indexed**. So if you want to select a 5-character-long word on the first
 line that has another 4 characters before it, you would use the following call:
 
 ```ts
@@ -129,26 +129,26 @@ range(
   0, // starting on the first line
   4, // starting with the 5th character
   0, // ending on the first line
-  8, // ending with the 9th character
+  9, // ending after the 9th character (exclusive)
 );
 ```
 
 For this specific use case there is however another helper, `word`. It expects
-2-3 parameters - the starting line and character offset, aswell as an optional
+2-3 parameters - the starting line and character offset, as well as an optional
 word length.
 
-The aforementioned `range`-Example could be rewritten as follows using the
-`word`-Helper:
+The aforementioned `range` example could be rewritten as follows using the
+`word` helper:
 
 ```ts
 word(
   0, // starting on the first line
-  4, // starting with the 5th character,
-  5, // the selection will have a total of 5 chars, can be ommited, which will select the remainder of this line
+  4, // starting with the 5th character
+  5, // the selection will have a total of 5 chars, can be omitted, which will select the remainder of this line
 );
 ```
 
-Do note that the `word`-Helper can only be applied on a per-line basis.
+Do note that the `word` helper can only be applied on a per-line basis.
 
 Finally, you can use the `lines` function to select whole lines of code. The
 following will select the 5th up to the 10th line:
@@ -156,7 +156,7 @@ following will select the 5th up to the 10th line:
 ```ts
 lines(
   4, // starting line
-  9, // ending line, can be ommited, which will only select the starting line
+  9, // ending line, can be omitted, which will only select the starting line
 );
 ```
 
@@ -305,7 +305,7 @@ yield * waitFor(1);
 yield * codeRef().edit(1.2)`var myBool${remove(' = false')};`;
 ```
 
-The proceeding code will animate through
+The preceding code will animate through
 
 ```tsx
 var myBool;
@@ -331,4 +331,3 @@ const myBool = true;
 ```
 
 [languages]: https://github.com/wooorm/starry-night#languages
-[signal-default]: /docs/signals#default-values

@@ -123,7 +123,7 @@ view.add(
 
 Another common use case of the `ref` property is to assign the newly created
 instance to a property of some object. In the following example, we assign our
-circle to `circle.instance` (We'll talk about why this may be useful in a bit):
+circle to `circle.instance` (we'll talk about why this may be useful in a bit):
 
 ```tsx
 const circle = {instance: null as Circle};
@@ -219,7 +219,7 @@ function Label({
   return (
     // highlight-next-line
     <Rect ref={makeRef(refs, 'rect')}>
-      // highlight-next-line
+      {/* highlight-next-line */}
       <Txt ref={makeRef(refs, 'text')}>{children}</Txt>
     </Rect>
   );

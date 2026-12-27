@@ -31,7 +31,7 @@ that we want to become the root of our layout:
 ```
 
 In the example above, we marked the `<Rect>` as the layout root. This will cause
-the position and size of its descendants to be controlled by Flexbox (In this
+the position and size of its descendants to be controlled by Flexbox (in this
 case there's only one valid descendant: `<Circle>`). The layout root itself is
 treated differently than its children - its size is controlled by Flexbox, but
 the position stays unaffected.
@@ -72,9 +72,9 @@ class has additional `size` and `offset` properties:
 
 ## Cardinal directions
 
-Layout nodes come with a set of helper properties that let you position them in
-respect to their edges/corners. In the example below we use them to place two
-squares on the left and right side of a gray rectangle. The yellow square is
+Layout nodes come with a set of helper properties that let you position them
+with respect to their edges/corners. In the example below we use them to place
+two squares on the left and right side of a gray rectangle. The yellow square is
 positioned so that its right edge is in the same place as the left edge of the
 rectangle. Meanwhile, the red square is placed so that its bottom left corner
 aligns with the bottom right corner of the rectangle. All possible directions
@@ -126,7 +126,7 @@ export default makeScene2D(function* (view) {
 
 ## Flexbox configuration
 
-Most flexbox attributes available in CSS are available as
+Most CSS flexbox properties are available as
 [`Layout` properties](/api/2d/components/Layout#Properties). You can check out
 this [Flexbox guide][flexbox] to better understand how they work. The most
 useful properties are listed below:

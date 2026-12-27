@@ -12,6 +12,7 @@ export default function Contributor({name}: ContributorProps) {
       title={name}
       href={`https://github.com/${name}`}
       target="_blank"
+      rel="noopener noreferrer"
     >
       <img
         loading="lazy"

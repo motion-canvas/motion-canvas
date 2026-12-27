@@ -1,8 +1,3 @@
-.list {
-}
-.elements {
-}
-
 .elements:not(.wrap) > .element:not(:last-child)::after {
   content: attr(data-separator);
 }
@@ -67,11 +62,11 @@
 
 .codeBlockContainer hr {
   margin: 0;
-  background-color: #141414;
+  background-color: var(--ifm-color-emphasis-300);
 }
 .blockSeparator {
   margin: 0;
-  background-color: #141414;
+  background-color: var(--ifm-color-emphasis-300);
 }
 .codeBlock {
   border-radius: var(--ifm-pre-border-radius);

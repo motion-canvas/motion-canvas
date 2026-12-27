@@ -47,10 +47,10 @@ export default function NavbarContent() {
       }
       right={
         <>
-          <SearchBar />
-          <NavbarColorModeToggle className={styles.colorModeToggle} />
-          <GitHubLink />
           <DiscordLink />
+          <GitHubLink />
+          <NavbarColorModeToggle className={styles.colorModeToggle} />
+          <SearchBar />
         </>
       }
     />

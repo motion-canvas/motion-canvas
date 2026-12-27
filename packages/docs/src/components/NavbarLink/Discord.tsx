@@ -9,14 +9,18 @@ export default function DiscordNavbarLink() {
   const [activeUsers, setActiveUsers] = useStorage('discord-users', null);
   useEffect(() => {
     fetch(siteConfig.customFields.discordApi as string)
-      .then(response => response.json())
-      .then(async data => setActiveUsers(data.presence_count))
+      .then(response => {
+        if (!response.ok) throw new Error();
+        return response.json();
+      })
+      .then(data => setActiveUsers(data.presence_count ?? false))
       .catch(() => setActiveUsers(false));
   }, []);
 
   return (
     <NavbarLink
       href={siteConfig.customFields.discordUrl as string}
+      label={'Discord community'}
       suffix={'online'}
       amount={activeUsers}
     >

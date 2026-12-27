@@ -13,7 +13,7 @@ export default function Line({children}: {children?: ReactNode | ReactNode[]}) {
   useLayoutEffect(() => {
     if (!line.current) return;
     const parent = line.current.closest('pre');
-    if (parent.scrollWidth > parent.clientWidth) {
+    if (parent && parent.scrollWidth > parent.clientWidth) {
       const lists: HTMLElement[] = Array.from(
         line.current.querySelectorAll<HTMLElement>(`.${styles.elements}`),
       ).sort((a, b) => compare(b.innerText.length, a.innerText.length));
@@ -22,7 +22,7 @@ export default function Line({children}: {children?: ReactNode | ReactNode[]}) {
         lists.shift().classList.add(styles.wrap);
       }
     }
-  });
+  }, [children]);
 
   return (
     <>

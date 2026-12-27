@@ -20,14 +20,22 @@ export default function Controls() {
       setShowDropdown(false);
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowDropdown(false);
+      }
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [dropdownRef]);
+  }, []);
 
   return (
     <>
@@ -41,14 +49,14 @@ export default function Controls() {
         <a
           href="#"
           aria-haspopup="true"
-          aria-expanded={false}
+          aria-expanded={showDropdown}
           role="button"
           onClick={e => {
             e.preventDefault();
             setShowDropdown(!showDropdown);
           }}
           onKeyDown={e => {
-            if (e.key === 'Enter') {
+            if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               setShowDropdown(!showDropdown);
             }

@@ -4,6 +4,7 @@ import React, {ReactNode, useMemo} from 'react';
 
 export interface NavbarLinkProps {
   href: string;
+  label: string;
   suffix: string;
   amount: false | null | number;
   children: ReactNode;
@@ -11,12 +12,13 @@ export interface NavbarLinkProps {
 
 export default function NavbarLink({
   href,
+  label,
   suffix,
   amount,
   children,
 }: NavbarLinkProps) {
   const formatted = useMemo(() => {
-    if (!amount) return null;
+    if (amount === null || amount === false) return null;
     return amount >= 1000 ? `${Math.round(amount / 100) / 10}k` : amount;
   }, [amount]);
 
@@ -29,7 +31,13 @@ export default function NavbarLink({
           </small>
         </div>
       )}
-      <a href={href} className={styles.icon}>
+      <a
+        href={href}
+        className={styles.icon}
+        aria-label={label}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {children}
       </a>
     </div>

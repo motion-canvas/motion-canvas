@@ -32,7 +32,7 @@ interface. In the example above, we use `tabs` to declare an array of custom
 tabs that will be added to the left sidebar.
 
 The tab configuration is imported from a new file called `CustomTabConfig.tsx`
-that we have yet to create. Let's take a look at how it may look like:
+that we have yet to create. Let's take a look at what it may look like:
 
 ```tsx title="src/CustomTabConfig.tsx"
 /* @jsxImportSource preact */
@@ -120,11 +120,11 @@ export const CustomTabConfig: PluginTabConfig = {
 };
 ```
 
-Editor plugins are still experimental and the API is not yet properly documented
-but if you want to play around with some other available hooks you can take a
-look at [this editor plugin][example-plugin] provided by the `@motion-canvas/2d`
-package. It's responsible for displaying the inspector tab and drawing an
-overlay on top of the preview when clicking on different nodes.
+Editor plugins are still experimental and the API is not yet properly
+documented, but if you want to play around with some other available hooks, you
+can take a look at [this editor plugin][example-plugin] provided by the
+`@motion-canvas/2d` package. It's responsible for displaying the inspector tab
+and drawing an overlay on top of the preview when clicking on different nodes.
 
 [example-plugin]:
   https://github.com/motion-canvas/motion-canvas/blob/main/packages/2d/src/editor/index.ts

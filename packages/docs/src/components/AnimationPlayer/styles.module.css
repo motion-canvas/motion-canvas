@@ -50,10 +50,17 @@
   opacity: 1;
 }
 
-.link:focus span,
+.link:focus-visible span,
 .link:hover span,
 .container:hover .player[data-overlay] + .link span {
   opacity: 1;
+}
+
+@media (hover: none) {
+  .link,
+  .link span {
+    opacity: 1;
+  }
 }
 
 .icon {

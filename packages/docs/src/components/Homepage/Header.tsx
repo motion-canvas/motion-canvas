@@ -11,7 +11,7 @@ export default function HomepageHeader() {
   const logo = (siteConfig.themeConfig as ThemeConfig).navbar.logo;
 
   return (
-    <div className={clsx(styles.feature, styles.banner)}>
+    <header className={clsx(styles.feature, styles.banner)}>
       <ThemedImage
         sources={{
           dark: logo.srcDark,
@@ -35,11 +35,12 @@ export default function HomepageHeader() {
             className="button button--outline button--lg"
             href="https://github.com/motion-canvas/motion-canvas/blob/main/CONTRIBUTING.md"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Contribute
           </a>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

@@ -1,20 +1,21 @@
 import useIsBrowser from '@docusaurus/useIsBrowser';
-import {useCallback, useMemo, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 
 export default function useStorage<T>(key: string, initialState: T) {
   const isBrowser = useIsBrowser();
-  const savedState = useMemo(() => {
-    const savedState = isBrowser && localStorage.getItem(key);
+  const [state, setState] = useState<T>(initialState);
+
+  useEffect(() => {
+    if (!isBrowser || !key) return;
+    const savedState = localStorage.getItem(key);
     if (savedState) {
       try {
-        return JSON.parse(savedState);
+        setState(JSON.parse(savedState));
       } catch (_) {
         localStorage.removeItem(key);
       }
     }
-    return initialState;
-  }, [key]);
-  const [state, setState] = useState<T>(savedState);
+  }, [isBrowser, key]);
 
   const updateState = useCallback(
     (newState: T) => {
@@ -23,8 +24,8 @@ export default function useStorage<T>(key: string, initialState: T) {
       }
       setState(newState);
     },
-    [setState, key],
+    [isBrowser, key],
   );
 
-  return [state, updateState];
+  return [state, updateState] as const;
 }

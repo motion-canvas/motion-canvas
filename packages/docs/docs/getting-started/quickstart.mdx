@@ -3,7 +3,6 @@ sidebar_position: 1
 slug: /quickstart
 ---
 
-import AnimationPlayer from '@site/src/components/AnimationPlayer';
 import CodeBlock from '@theme/CodeBlock';
 import source from '!!raw-loader!@motion-canvas/examples/src/scenes/quickstart';
 
@@ -28,8 +27,8 @@ node -v
 
 ### Creating a new project
 
-Run the following command in order to scaffold a new Motion Canvas project (If
-the command fails check out the [troubleshooting](#troubleshooting) section
+Run the following command in order to scaffold a new Motion Canvas project (if
+the command fails, check out the [troubleshooting](#troubleshooting) section
 below):
 
 ```bash
@@ -51,7 +50,7 @@ can select multiple exporters, and you can always
 
 To complete the scaffolding process, you'll need to run the following commands:
 
-1. **C**hange **D**irectory (`cd`) to the project root (You should replace
+1. **C**hange **D**irectory (`cd`) to the project root (you should replace
    `<project-path>` with the path you picked during scaffolding):
    ```shell
    cd <project-path>
@@ -141,8 +140,8 @@ export default makeScene2D(function* (view) {
 });
 ```
 
-`makeScene2D()` takes a function generator and turns it into a scene which we
-then import in our project file. The function generator describes the flow of
+`makeScene2D()` takes a generator function and turns it into a scene which we
+then import in our project file. The generator function describes the flow of
 the animation, while the provided `view` argument is used to add elements to the
 scene.
 
@@ -161,6 +160,7 @@ view.add(
     width={140}
     height={140}
     fill="#e13238"
+    // highlight-end
   />,
 );
 ```
@@ -183,6 +183,7 @@ view.add(
     width={140}
     height={140}
     fill="#e13238"
+    // highlight-end
   />,
 );
 ```
@@ -343,7 +344,7 @@ Did you run the `cd` command to switch to the directory containing your project?
 </details>
 <details>
   <summary>
-    I moved the camera too far away and can't find the preview (The preview is in black)
+    I moved the camera too far away and can't find the preview (the preview is black)
   </summary>
 
 You can press `0` to refocus the camera on the preview.
@@ -377,6 +378,4 @@ For more information view the
 
 </details>
 
-[generators]:
-  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*
 [all]: /api/core/flow#all
