@@ -27,14 +27,24 @@ export default function Tooltip({children}: {children: ReactNode}) {
     if (!linkRef.current || !tooltipRef.current) return;
 
     const rect = linkRef.current.getBoundingClientRect();
+    const tooltipRect = tooltipRef.current.getBoundingClientRect();
     const width = window.innerWidth;
+    const height = window.innerHeight;
     let right = width - rect.left - WIDTH;
     if (right < 0) {
       right = 0;
     }
 
+    let top = rect.bottom;
+    if (
+      top + tooltipRect.height > height &&
+      rect.top - tooltipRect.height > 0
+    ) {
+      top = rect.top - tooltipRect.height - 16;
+    }
+
     tooltipRef.current.style.right = `${right}px`;
-    tooltipRef.current.style.top = `${rect.bottom}px`;
+    tooltipRef.current.style.top = `${top}px`;
   }, []);
 
   useEffect(() => {
@@ -73,29 +83,39 @@ export default function Tooltip({children}: {children: ReactNode}) {
       }
     };
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShow(false);
+      }
+    };
+
     document.addEventListener('mouseenter', onEnter, true);
     document.addEventListener('focus', onEnter, true);
     document.addEventListener('mouseleave', onLeave, true);
     document.addEventListener('blur', onLeave, true);
+    document.addEventListener('keydown', onKeyDown);
     document.addEventListener('scroll', updatePosition);
     return () => {
       document.removeEventListener('mouseenter', onEnter, true);
       document.removeEventListener('focus', onEnter, true);
       document.removeEventListener('mouseleave', onLeave, true);
       document.removeEventListener('blur', onLeave, true);
+      document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('scroll', updatePosition);
     };
-  }, [isBrowser]);
+  }, [isBrowser, urlLookup, updatePosition]);
 
   useEffect(() => {
     updatePosition();
-  });
+  }, [show, comment, updatePosition]);
 
   return (
     <div ref={containerRef}>
       {children}
       <div
         ref={tooltipRef}
+        role="tooltip"
+        aria-hidden={!show}
         className={clsx(
           styles.tooltip,
           'padding--md margin-horiz--md',

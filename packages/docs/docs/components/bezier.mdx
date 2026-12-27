@@ -205,10 +205,12 @@ Since `startArrow` and `endArrow` are booleans, they don't lend themselves well
 to being animated. To animate adding arrows to a Bézier curve, we should animate
 `arrowSize`, instead.
 
-```tsx {7,13}
+```tsx {7,15}
 view.add(
   <QuadBezier
     ref={bezier}
+    lineWidth={4}
+    stroke={'lightseagreen'}
     p0={[-150, 50]}
     p1={[0, -120]}
     p2={[150, 50]}

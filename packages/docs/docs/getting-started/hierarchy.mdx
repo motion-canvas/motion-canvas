@@ -4,7 +4,6 @@ slug: /hierarchy
 ---
 
 import Mermaid from '@theme/Mermaid';
-import CodeBlock from '@theme/CodeBlock';
 import ApiSnippet from '@site/src/components/Api/ApiSnippet';
 
 # Scene hierarchy
@@ -52,11 +51,11 @@ graph TD;
 
 Each node is an instance of a class extending the base [`Node`][node] class. To
 make the code more readable, Motion Canvas uses a custom
-[JSX](https://reactjs.org/docs/introducing-jsx.html) runtime. This way, instead
-of instantiating the nodes ourselves, we can write an XML-like markup. Note that
-Motion Canvas does **not** use React itself, only JSX. There's no virtual DOM or
-reconciliation and the JSX tags are mapped directly to Node instances. These two
-code snippets are equivalent:
+[JSX](https://react.dev/learn/writing-markup-with-jsx) runtime. This way,
+instead of instantiating the nodes ourselves, we can write an XML-like markup.
+Note that Motion Canvas does **not** use React itself, only JSX. There's no
+virtual DOM or reconciliation and the JSX tags are mapped directly to Node
+instances. These two code snippets are equivalent:
 
 <div className="row">
   <div className="col col--6">
@@ -86,6 +85,7 @@ view.add([
       // highlight-start
       new Rect({}),
       new Txt({text: 'Hi'}),
+      // highlight-end
     ],
   }),
 ]);

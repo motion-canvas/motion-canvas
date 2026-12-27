@@ -29,7 +29,7 @@ individual filters. Both ways are shown in the following example:
 :::info
 
 Some filters, like `opacity` and `drop-shadow`, have their own dedicated
-properties directly on the [`Node`](/api/2d/components/Node#opacity), class.
+properties directly on the [`Node`](/api/2d/components/Node#opacity) class.
 
 :::
 
@@ -45,7 +45,7 @@ export default makeScene2D(function* (view) {
   yield view.add(<Img src={'/img/logo_dark.svg'} size={200} ref={iconRef} />);
   // Modification happens by accessing the `filters` property.
   // Individual filters don't need to be initialized. If a filter you set doesn't
-  // exists, it will be automatically created and added to the list of filters.
+  // exist, it will be automatically created and added to the list of filters.
   // If you have multiple filters of the same type, this will only
   // modify the first instance (you can use the array method for more control).
   yield* iconRef().filters.blur(10, 1);
@@ -138,7 +138,7 @@ filters over, applying filters to the entire "new" canvas, and then moving back
 the result, you effectively only apply the filters to the moved elements.
 
 To turn a [`Node`](/api/2d/components/Node) into a cached node, simply pass the
-[`cache`](/api/2d/components/NodeProps/#cache) property
+[`cache`](/api/2d/components/NodeProps#cache) property
 
 ```tsx
 <Node cache>...</Node>

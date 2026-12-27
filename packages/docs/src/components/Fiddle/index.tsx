@@ -233,25 +233,34 @@ export default function Fiddle({
     >
       <div className={styles.layoutControl}>
         <button
+          type="button"
           className={clsx(styles.icon, mode === 'code' && styles.active)}
           onClick={() => {
             setMode('code');
             player?.togglePlayback(false);
           }}
+          aria-label="Source code"
+          aria-pressed={mode === 'code'}
           title="Source code"
         >
           <IconText />
         </button>
         <button
+          type="button"
           className={clsx(styles.icon, mode === 'editor' && styles.active)}
           onClick={() => setMode('editor')}
+          aria-label="Editor with preview"
+          aria-pressed={mode === 'editor'}
           title="Editor with preview"
         >
           <IconSplit />
         </button>
         <button
+          type="button"
           className={clsx(styles.icon, mode === 'preview' && styles.active)}
           onClick={() => setMode('preview')}
+          aria-label="Preview"
+          aria-pressed={mode === 'preview'}
           title="Preview"
         >
           <IconImage />
@@ -274,6 +283,7 @@ export default function Fiddle({
         <div className={styles.section}>
           {hasChangedSinceLastUpdate && (
             <button
+              type="button"
               onClick={() => update(editorView.current.state.doc)}
               className={styles.button}
             >
@@ -290,13 +300,27 @@ export default function Fiddle({
           )}
         >
           <button
+            type="button"
             className={styles.icon}
+            aria-label="Previous frame"
+            title="Previous frame"
             onClick={() => player?.requestPreviousFrame()}
           >
             <SkipPrevious />
           </button>
           <button
+            type="button"
             className={styles.icon}
+            aria-label={
+              !player || (state?.paused ?? true)
+                ? 'Play animation'
+                : 'Pause animation'
+            }
+            title={
+              !player || (state?.paused ?? true)
+                ? 'Play animation'
+                : 'Pause animation'
+            }
             onClick={async () => {
               if (!player) {
                 const borrowed = await borrowPlayer(
@@ -323,7 +347,10 @@ export default function Fiddle({
             {!player || (state?.paused ?? true) ? <PlayArrow /> : <Pause />}
           </button>
           <button
+            type="button"
             className={styles.icon}
+            aria-label="Next frame"
+            title="Next frame"
             onClick={() => player?.requestNextFrame()}
           >
             <SkipNext />
@@ -331,7 +358,11 @@ export default function Fiddle({
         </div>
         <div className={styles.section}>
           {snippets.length === 1 && hasChanged && (
-            <button className={styles.button} onClick={() => switchState(0)}>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => switchState(0)}
+            >
               <small>Reset example</small>
             </button>
           )}

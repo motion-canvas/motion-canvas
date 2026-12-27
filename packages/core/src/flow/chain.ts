@@ -17,8 +17,8 @@ decorate(chain, threadable());
  *
  * Note that the same animation can be written as:
  * ```ts
- * yield* rect.fill('#ff0000', 2),
- * yield* rect.opacity(1, 1),
+ * yield* rect.fill('#ff0000', 2);
+ * yield* rect.opacity(1, 1);
  * ```
  *
  * The reason `chain` exists is to make it easier to pass it to other flow

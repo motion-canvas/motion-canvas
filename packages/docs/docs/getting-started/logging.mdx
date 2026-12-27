@@ -6,9 +6,9 @@ slug: /logging
 # Logging
 
 One method of debugging your code or animation flow is using logging messages.
-For this, motion-canvas has its own built-in way to log messages.
+For this, Motion Canvas has its own built-in way to log messages.
 
-To get a reference to the Logger in motion-canvas you can use the `useLogger`
+To get a reference to the Logger in Motion Canvas you can use the `useLogger`
 function:
 
 ```tsx
@@ -31,10 +31,10 @@ like `debug`, `info`, `warn` and `error` and simply log a string:
 logger.debug('Just here to debug some code.');
 logger.info('All fine just a little info.');
 logger.warn('Be careful something has gone wrong.');
-logger.error('Ups. An error occured.');
+logger.error('Oops. An error occurred.');
 ```
 
-These messages get then displayed in the UI under the `Console` tab on the left
+These messages are then displayed in the UI under the `Console` tab on the left
 side.
 
 ## Payloads
@@ -58,18 +58,19 @@ logger.debug({
 This creates a collapsed log message in the UI which can be expanded to view all
 the details provided.
 
-![](/img/logpayload-message.png)
+![Expanded log payload message in the Motion Canvas console](/img/logpayload-message.png)
 
 :::tip
 
-If you quickly want to debug something you can also `debug()`. That way you
-don't have to `useLogger` manually and create a payload.
+If you quickly want to debug something you can also call `debug()` (imported
+from `@motion-canvas/core`). That way you don't have to call `useLogger`
+manually and create a payload.
 
 :::
 
 ## Profiling
 
-Besides logging messages its also possible to profile certain sections of code
+Besides logging messages, it's also possible to profile certain sections of code
 with the `Logger`:
 
 ```ts

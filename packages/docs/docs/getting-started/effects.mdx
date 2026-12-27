@@ -9,7 +9,7 @@ Effects let you observe changes to signals and react to them. Unlike signals,
 effects are not lazy:
 
 - [`createEffect()`](/api/core/signals#createEffect) runs the callback
-  immediately after any of its dependencies changes.
+  immediately after any of its dependencies change.
 - [`createDeferredEffect()`](/api/core/signals#createDeferredEffect) runs the
   callback at the end of each frame during which any of its dependencies
   changed.
@@ -74,7 +74,7 @@ radius(4);
 
 This time, the `area` signal is invoked inside an effect, instead of being
 called directly. Now, whenever the `radius` signal changes, the effect is
-triggered which recalculates the `area` signal instantly.
+triggered, which recalculates the `area` signal instantly.
 
 This is a compromise. On one hand, you can now react to changes immediately
 without having to invoke the signal each frame. On the other hand, all
@@ -108,7 +108,6 @@ createDeferredEffect(() => {
   console.log('deferred effect invoked');
   deferredValue = a() + b();
 });
-// deferred effect invoked
 
 a(2);
 // effect invoked
@@ -116,7 +115,7 @@ b(3);
 // effect invoked
 
 console.log(value); // 5 - effect's value is updated immediately.
-console.log(deferredValue); // 3 - deferred effect's value is not yet ready.
+console.log(deferredValue); // 0 - deferred effect has not run yet.
 
 yield; // deferred effect invoked
 console.log(deferredValue); // 5
@@ -125,7 +124,7 @@ console.log(deferredValue); // 5
 ## Complex example
 
 The following example demonstrates how to use effects to automatically update
-the node hierarchy, so the amount of circles displayed matches the value of the
+the node hierarchy, so the number of circles displayed matches the value of the
 `count` signal:
 
 ```tsx editor

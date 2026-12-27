@@ -332,9 +332,9 @@ export class Layout extends Node {
    * Initializing the size:
    * ```tsx
    * // with a possible vector:
-   * <Node size={['50%', 200]} />
+   * <Layout size={['50%', 200]} />
    * // with individual components:
-   * <Node width={'50%'} height={200} />
+   * <Layout width={'50%'} height={200} />
    * ```
    *
    * Accessing the size:

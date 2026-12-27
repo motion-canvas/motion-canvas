@@ -46,10 +46,10 @@ function Feature({content, children}: FeatureItem) {
 export default function HomepageFeatures(): JSX.Element {
   return (
     <section>
-      <Feature content={<UI />}>
-        <h3>
+      <Feature content={<UI aria-hidden="true" />}>
+        <h2>
           Best of <b>Both</b> Worlds
-        </h3>
+        </h2>
         <p>
           Some things are easier with a mouse. Write animations in TypeScript
           with your favorite IDE; Use a web-based editor to sync them with
@@ -57,26 +57,31 @@ export default function HomepageFeatures(): JSX.Element {
         </p>
         <p>
           Powered by{' '}
-          <a href="https://vitejs.dev/" target="_blank">
+          <a
+            href="https://vitejs.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Vite
           </a>
-          , a real-time preview of your animation automatically updates upon any
-          changes.
+          {', '}a real-time preview of your animation automatically updates upon
+          any changes.
         </p>
         <p>
           <a
             className="button button--outline button--lg"
             href="/editor/quickstart"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Try the Editor
           </a>
         </p>
       </Feature>
       <Feature content={<CodeBlock language="tsx">{CodeSample}</CodeBlock>}>
-        <h3>
+        <h2>
           <b>Procedural</b> for a Change
-        </h3>
+        </h2>
         <p>
           Let the execution of your code define the animation. Write generator
           functions that describe what should happen - step by step.
@@ -99,9 +104,9 @@ export default function HomepageFeatures(): JSX.Element {
           <YouTubeVideo src="https://www.youtube.com/embed/R6vQ9VmMz2w" />
         }
       >
-        <h3>
+        <h2>
           <b>Tested</b> in Combat
-        </h3>
+        </h2>
         <p>
           The road ahead is still long, but you can already use Motion Canvas to
           create production-quality animations.
@@ -111,6 +116,7 @@ export default function HomepageFeatures(): JSX.Element {
             className="button button--outline button--lg"
             href="https://github.com/motion-canvas/examples"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Video Source Code
           </a>

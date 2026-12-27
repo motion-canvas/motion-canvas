@@ -29,14 +29,22 @@ export default function Dropdown({
       setOpen(false);
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [ref]);
+  }, []);
 
   return (
     <div
@@ -51,9 +59,18 @@ export default function Dropdown({
         ref={linkRef}
         className="navbar__link"
         href="#"
+        role="button"
+        aria-haspopup="true"
+        aria-expanded={open}
         onClick={event => {
           event.preventDefault();
           setOpen(!open);
+        }}
+        onKeyDown={event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setOpen(!open);
+          }
         }}
       >
         {options.find(option => option.value === value)?.name ?? value}

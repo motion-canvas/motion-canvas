@@ -7,7 +7,8 @@ slug: /custom-font
 
 ## Loading fonts from the web
 
-To use a font from hosters like Google Fonts. First make a css file under `src`
+To use a font from a service like Google Fonts, first create a CSS file under
+`src`:
 
 ```diff
 root
@@ -21,13 +22,13 @@ root
 
 Inside `global.css`, import the font using `@import url(your link)`.
 
-```css
+```css title="src/global.css"
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
 ```
 
-Then, in `project.ts`, import the css file.
+Then, in `project.ts`, import the CSS file:
 
-```ts
+```ts title="src/project.ts"
 import {makeProject} from '@motion-canvas/core';
 
 import example from './scenes/example?scene';
@@ -58,19 +59,19 @@ root
 
 Inside `global.css`, import the font using `@font-face`.
 
-```css
+```css title="src/global.css"
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
 
 @font-face {
   font-family: 'Cascadia Code';
   src:
     local('Cascadia Code'),
-    url(public/fonts/CASCADIACODE.TTF) format('truetype');
+    url('/fonts/CASCADIACODE.TTF') format('truetype');
 }
 ```
 
 Notice the name of the font will match the string in `@font-face/font-family`
-from the css.
+from the CSS.
 
 ```tsx
 <Layout direction={'column'} alignItems={'center'} layout>

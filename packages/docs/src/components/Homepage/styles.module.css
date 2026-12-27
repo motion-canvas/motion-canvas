@@ -71,6 +71,12 @@
   animation: slide 4s infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .preview svg g {
+    animation: none;
+  }
+}
+
 @keyframes slide {
   0% {
     transform: translateX(0px);

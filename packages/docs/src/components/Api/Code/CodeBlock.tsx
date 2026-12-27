@@ -31,11 +31,17 @@ export default function CodeBlock({
     >
       <pre
         onClick={onClick}
-        onKeyDown={e => {
-          if (e.key === 'Enter') {
-            onClick?.();
-          }
-        }}
+        onKeyDown={
+          onClick
+            ? e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onClick();
+                }
+              }
+            : undefined
+        }
+        role={onClick ? 'button' : undefined}
         tabIndex={0}
         ref={wordWrap.codeBlockRef}
         className={clsx(styles.codeBlock, 'thin-scrollbar')}
@@ -47,11 +53,13 @@ export default function CodeBlock({
       {link && (
         <div className={styles.buttonGroup}>
           <button
+            type="button"
+            aria-label="Go to source"
             title="Go to source"
             className="clean-btn"
             onClick={e => {
               e.preventDefault();
-              window.open(link, '_blank');
+              window.open(link, '_blank', 'noopener,noreferrer');
             }}
           >
             <IconExternalLink width={18} height={18} />

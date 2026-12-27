@@ -3,6 +3,7 @@ sidebar_position: 1
 slug: /grammars
 ---
 
+import {Fragment} from 'react';
 import CodeBlock from '@theme/CodeBlock';
 import GRAMMARS from './grammars.json';
 
@@ -16,12 +17,12 @@ Learn [how to configure a grammar](/docs/code#parsing-and-highlighting).
 
 <>
   {GRAMMARS.map(g => (
-    <>
-      <h4>
+    <Fragment key={g.package}>
+      <h2>
         <a href={g.url}>{g.name}</a>
-      </h4>
+      </h2>
       <CodeBlock language="bash">npm i {g.package}</CodeBlock>
-    </>
+    </Fragment>
   ))}
 </>
 

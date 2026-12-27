@@ -5,7 +5,7 @@ slug: /configuration
 
 # Configuration
 
-Motion Canvas is configured in the Vite's configuration file:
+Motion Canvas is configured in Vite's configuration file:
 
 ```ts title="vite.config.ts"
 import {defineConfig} from 'vite';
@@ -26,8 +26,8 @@ export default defineConfig({
 - Default: `./src/project.ts`
 
 The import path of the project file, relative to the configuration file. Globs
-are also supported. A project file must contain a default export with an
-instance of the `Project` class.
+are also supported. A project file must contain a default export with a
+`ProjectSettings` object (typically created using `makeProject()`).
 
 When set to an array, the Editor will display a project selection screen, making
 it possible to change the project without restarting Vite.
@@ -38,6 +38,7 @@ motionCanvas({
     // highlight-start
     './src/firstProject.ts',
     './src/secondProject.ts',
+    // highlight-end
   ],
 });
 ```
@@ -64,15 +65,15 @@ Stills are saved to a `still` subdirectory:
 
 ### `bufferedAssets`
 
-- Type: RegExp | false
-- Default: `/\.(wav|ogg)$/`
+- Type: `RegExp | false`
+- Default: `/^$/`
 
 Defines which assets should be buffered before being sent to the browser.
 
 Streaming larger assets directly from the drive may cause issues with other
 applications. For instance, if an audio file is being used in the project, Adobe
 Audition will perceive it as "being used by another application" and refuse to
-override it.
+overwrite it.
 
 Buffered assets are first loaded to the memory and then streamed from there.
 This leaves the original files open for modification with hot module replacement
@@ -90,22 +91,22 @@ one. The path will be resolved using Node.js module resolution rules. It should
 lead to a directory containing the following files:
 
 - `editor.html` - The HTML template for the editor.
-- `styles.css` - The editor styles.
+- `style.css` - The editor styles.
 - `main.js` - A module exporting necessary factory functions.
 
 `main.js` should export the following functions:
 
-- `editor` - Receives the project factory as its first argument and creates the
-  user interface.
+- `editor` - Receives the `Project` instance as its first argument and creates
+  the user interface.
 - `index` - Receives a list of all projects as its first argument and creates
   the initial page for selecting a project.
 
 ### `proxy`
 
-- Type: `boolean | MotionCanvasCorsProxyOptions`
+- Type: `boolean | CorsProxyPluginConfig`
 - Default: `false`
 
-The configuration of the Proxy used for remote sources.
+The configuration of the proxy used for remote sources.
 
 This passes configuration to Motion Canvas' proxy. The proxy is disabled by
 default. You can either pass `true` or a config object to enable it.
@@ -114,7 +115,7 @@ default. You can either pass `true` or a config object to enable it.
   default. Catchall on the right side is supported. Pass an empty Array to allow
   all types of resources, although this is not recommended. Defaults to
   `["image/*", "video/*"]`.
-- `allowListHosts?: string[]` - Set which hosts are allowed Note that the host
+- `allowListHosts?: string[]` - Set which hosts are allowed. Note that the host
   is everything to the left of the first `/`, and to the right of the protocol
   `https://`. AllowList is not used by default, although you should consider
   setting up just the relevant hosts.

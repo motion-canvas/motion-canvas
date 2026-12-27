@@ -40,7 +40,7 @@ export default function AnimationPlayer({
       )}
     >
       <motion-canvas-player
-        class={styles.player}
+        className={styles.player}
         src={`/examples/${name}.js`}
         auto={banner}
       />

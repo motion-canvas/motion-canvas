@@ -22,7 +22,7 @@ The simplest way to create a tween is via the
 <CodeBlock language="tsx">{linearSource}</CodeBlock>
 
 In the example above, we animate the x coordinate of our circle from `-300` to
-`300` over a span of `2` second.
+`300` over a span of `2` seconds.
 
 The [`tween`](/api/core/tweening#tween) function takes two parameters. The first
 one specifies the tween duration in seconds. The second is a callback function
@@ -60,7 +60,7 @@ yield *
 
 <AnimationPlayer small name="tweening-cubic" />
 
-`easeInOut` means that the object will speed up at the start (`in`) and slow
+`easeInOut` means that the object will speed up at the start (`In`) and slow
 down at the end (`Out`). `Cubic` denotes the mathematical function used - in
 this case it's a cubic equation. Knowing that, a function called `easeOutQuad`
 would make the object start with full speed and then slow down at the end using
@@ -116,8 +116,9 @@ called `lerp` that interpolates between two instances of said type.
 :::
 
 Aside from the default linear interpolation, some types offer more advanced
-functions such as the [`Vector2.arcLerp`](/api/core/types/Vector2#arcLerp). It
-makes the object follow a curved path from point a to b:
+functions such as the
+[`Vector2.arcLerp`](/api/core/types/Vector2#static-arcLerp). It makes the object
+follow a curved path from point A to point B:
 
 ```ts
 yield *
@@ -145,7 +146,7 @@ section that the following tween:
 ```ts
 yield *
   tween(2, value => {
-    circle().color(
+    circle().fill(
       Color.lerp(
         new Color('#e6a700'),
         new Color('#e13238'),
@@ -158,7 +159,7 @@ yield *
 Can be written as:
 
 ```ts
-yield * circle().color('#e13238', 2);
+yield * circle().fill('#e13238', 2);
 ```
 
 Here, we use a [`SignalTween`](/api/core/signals/SignalTween) signature that
@@ -170,7 +171,7 @@ We can chain multiple tweens together by calling the `to()` method on the
 returned object:
 
 ```ts
-yield * circle().color('#e13238', 2).to('#e6a700', 2);
+yield * circle().fill('#e13238', 2).to('#e6a700', 2);
 ```
 
 By default, property tweens use `easeInOutCubic` as the timing function. We can
@@ -178,7 +179,7 @@ override that by providing a third argument:
 
 ```ts
 yield *
-  circle().color(
+  circle().fill(
     '#e13238',
     2,
     // highlight-next-line
@@ -209,8 +210,8 @@ starting position (the `from` value), and then letting it go. The movement of
 the spring as it tries to reach the equilibrium is what we can use to drive our
 animations.
 
-In the example below, we use springs to animate a position of a circle, but this
-method can be used for more things than just position.
+In the example below, we use springs to animate the position of a circle, but
+this method can be used for more things than just position.
 
 <CodeBlock language="tsx">{springSource}</CodeBlock>
 

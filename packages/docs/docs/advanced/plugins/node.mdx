@@ -64,7 +64,7 @@ export default function myVitePlugin(): Plugin {
 }
 ```
 
-Here's how we would import such plugin in our `vite.config.ts` file:
+Here's how we would import such a plugin in our `vite.config.ts` file:
 
 ```ts title="vite.config.ts"
 import {defineConfig} from 'vite';
@@ -106,7 +106,7 @@ your plugin into a separate package, you can use a package name instead.
 You can verify that the plugin is working by running the project and visiting
 [http://localhost:9000/my-plugin](http://localhost:9000/my-plugin).
 
-### Passing options to Runtime
+## Passing options to Runtime
 
 A Node.js plugin has the ability to pass options to the runtime plugin. We can
 do that using the `runtimeConfig` property:
@@ -121,7 +121,7 @@ export default function myVitePlugin(): Plugin {
     [PLUGIN_OPTIONS]: {
       entryPoint: './plugin.ts',
       // highlight-start
-      runtimeConfig: () => ({
+      runtimeConfig: async () => ({
         foo: 'bar',
       }),
       // highlight-end

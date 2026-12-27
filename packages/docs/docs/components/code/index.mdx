@@ -445,7 +445,7 @@ function example() {
 
 The [`edit`](/api/2d/code/CodeSignalContext#edit) method offers a different way
 of defining code transitions. It's used together with the
-[`replace`](/api/2d/code#insert), [`insert`](/api/2d/code#insert), and
+[`replace`](/api/2d/code#replace), [`insert`](/api/2d/code#insert), and
 [`remove`](/api/2d/code#remove) helper functions that are inserted into the
 template string. They let you specify the changes in a more visual way, without
 having to know the exact positions in the code:
@@ -639,8 +639,8 @@ function example() {
 
 ## Code Selection
 
-The [`selection`](/api/2d/code/CodeSignalContext#selection) property can be used
-to visually distinguish a part of the code snippet. The selection is specified
+The [`selection`](/api/2d/components/Code#selection) property can be used to
+visually distinguish a part of the code snippet. The selection is specified
 using an individual [`code range`](#code-ranges) or an array of ranges:
 
 ```tsx editor
