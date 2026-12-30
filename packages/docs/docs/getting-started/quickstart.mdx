@@ -247,8 +247,11 @@ For example, to play the tween we created, we can do:
 yield * myCircle().fill('#e6a700', 1);
 ```
 
-This will pause the generator, play out the animation we yielded, and then
-continue.
+`yield*` delegates the yielding to the tween generator returned by
+`fill('#e6a700', 1)`. A generator pauses whenever it yields, so our scene
+generator stays paused at this line while Motion Canvas plays the tween out
+frame by frame. Only when the tween finishes, after one second, does execution
+continue with the next line.
 
 To play another animation, right after the first one, we can simply write
 another `yield*` statement:
